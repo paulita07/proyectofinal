@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cine Mexicano de la Época de Oro</title>
+  <link rel="stylesheet" href="index.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="shadow">
+    <div class="container-logo">
+      <img src="logo" alt="Logo del Cine Mexicano" />
+    </div>
+    <h2 class="titulo"> Cine Mexicano Contemporaneo </h2>
+    <div>
+      <button id="btn-Dark-Mode" class="btn-mode">Modo Oscuro</button>
+    </div>
+  </header>
+
+  <section class="main-container">
+    <p>Historias que Inspiran</p>
+    <h1>Cine Mexicano</h1>
+    <span>Reflexionan y Emocionan</span>
+  </section>
+
+
+  <div class="search">
+    <input class="shadow" id="input-buscar" type="text" placeholder="Buscar película..." />
+    <button id="btn-buscar">Buscar</button>
+  </div>
+
+  <section id="peliculas" class="person"></section>
+
+  <div class="btn-container">
+    <button id="btn-load-more">Cargar más películas</button>
+  </div>
+
+  <footer>
+    <p>© 2025 Cine Mexicano • Inspirado en la Época Contemporanea</p>
+  </footer>
+
+
+  <div id="modal-resena" class="modal">
+    <div class="modal-content">
+      <span id="cerrar-modal" class="close">&times;</span>
+      <h2 id="modal-titulo"></h2>
+      <p id="modal-texto"></p>
+    </div>
+  </div>
+
+  <script>
+  const peliculas = [
+      { nombre: "Amores Perros (2000)", imagen: "amoresperros",resena: "Tres historias conectadas por un accidente automovilístico muestran la violencia, el amor y la desigualdad en la Ciudad de México."}, 
+      { nombre: "Amarte Duele (2002)", imagen: "amarteduele",resena: "Es una película mexicana que narra el amor entre Renata, una chica rica, y Ulises, un joven humilde. Su relación enfrenta prejuicios y diferencias sociales, mostrando cómo el amor puede verse destruido por la desigualdad y la intolerancia."},
+      { nombre: "Nadie nos va a extrañar (2024)", imagen: "nadienosvaaextrañar",resena: "Es una serie mexicana ambientada en los 90. Sigue a un grupo de estudiantes que crean un negocio ilegal en su escuela, pero su plan se complica con secretos, relaciones y una muerte inesperada."},
+      { nombre: "Perfume de Violetas (2001)", imagen: "perfumedevioletas",resena: "Narra la amistad y la tragedia de dos adolescentes en un entorno de violencia y machismo en la Ciudad de México" },
+      { nombre: "Chicuarotes (2019)", imagen: "chicuarotes",resena: "Dos jóvenes de un barrio pobre buscan escapar de su vida difícil cometiendo delitos, mostrando la desesperación y falta de oportunidades en su entorno."},
+      { nombre: "Perras (2011)", imagen: "perras",resena: "Retrata la vida de varias jóvenes de preparatoria y cómo enfrentan la presión social, los prejuicios y la doble moral." },
+      { nombre: "Como Agua para Chocolate (1992)", imagen: "comoaguaparachocolate" ,resena: "Una historia de amor imposible donde los sentimientos de una joven se transmiten mágicamente a través de su cocina."},
+      { nombre: "La Dictadura Perfecta (2014)", imagen: "ladictaduraperfecta",resena: "Una sátira política que critica la corrupción en los medios y el gobierno mexicano."},
+      { nombre: "¡Que Viva México! (2023)", imagen: "quevivamexico",resena: "Una comedia que expone las divisiones sociales y familiares del país con humor y crítica hacia la clase política y el poder." },
+      { nombre: "Frida (2002)", imagen: "frida.download",resena: "Es una película biográfica sobre la vida de la pintora mexicana Frida Kahlo. Muestra su pasión por el arte, su relación con Diego Rivera y cómo transformó su dolor físico y emocional en obras llenas de fuerza y color."},
+      { nombre: "El crimen del padre Amaro (2002)", imagen: "elcrimendelpadreamaro", resena: "Un joven sacerdote se ve envuelto en corrupción y escándalos dentro de la Iglesia católica." },
+      { nombre: "Temporada de patos (2004)", imagen: "temporadadepatos", resena: "Dos adolescentes pasan una tarde en casa mientras enfrentan la rutina y la introspección." },
+      { nombre: "Rudo y Cursi (2008)", imagen: "rudoycursi", resena: "Dos hermanos del campo se convierten en futbolistas profesionales, enfrentando fama y rivalidad." },
+      { nombre: "Sin nombre (2009)", imagen: "sinnombre", resena: "Una joven migrante y un pandillero cruzan México en busca de una nueva vida." },
+      { nombre: "La Jaula de Oro (2013)", imagen: "lajauladeoro", resena: "Tres adolescentes guatemaltecos viajan hacia EE.UU. enfrentando peligros y desilusiones." },
+      { nombre: "Güeros (2014)", imagen: "gueros", resena: "Un retrato de la juventud mexicana durante una huelga universitaria, con humor y crítica social." },
+      { nombre: "Roma (2018)", imagen: "roma", resena: "La vida de una empleada doméstica en los años 70 en la Ciudad de México, dirigida por Alfonso Cuarón." },
+      { nombre: "Noche de Fuego (2021)", imagen: "nochedefuego", resena: "Niñas en una zona rural viven bajo la amenaza constante de violencia y desaparición." },
+      { nombre: "Tótem (2023)", imagen: "totem", resena: "Una niña vive un día especial con su familia mientras enfrentan la enfermedad de su padre." },
+      { nombre: "Casi Divas (2008)", imagen: "casidivas",resena:"Cuatro mujeres buscan cumplir su sueño de ser actrices mientras enfrentan las desigualdades y estereotipos del mundo del espectáculo."}, 
+      { nombre: "Cronos (1993)", imagen: "cronos", resena: "Es una película mexicana de Guillermo del Toro que combina terror y fantasía. Narra la historia de un anticuario que descubre un artefacto antiguo que otorga juventud eterna, pero a un alto y oscuro precio."},
+      {nombre: "El Infierno (2010)", imagen: "elinfierno", resena:"Es una película mexicana dirigida por Luis Estrada. Narra la historia de Benny, un hombre que regresa a México y se involucra en el narcotráfico, mostrando con humor negro y crudeza la corrupción y la violencia del país."},
+      {nombre: "Ruido (2023)", imagen: "ruido", resena:"Es una película mexicana dirigida por Natalia Beristáin. Sigue a Julia, una madre que busca desesperadamente a su hija desaparecida, mientras enfrenta la indiferencia y la violencia del sistema. Es un retrato doloroso y poderoso sobre las desapariciones en México."},
+
+    ];
+
+    let cantidadMostrada = 6;
+      function renderPeliculas() {
+      const contenedor = document.getElementById("peliculas");
+      contenedor.innerHTML = "";
+
+      peliculas.slice(0, cantidadMostrada).forEach((peli) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.classList.add("tarjeta");
+        tarjeta.innerHTML = `
+          <img src="${peli.imagen}" alt="${peli.nombre}">
+          <h3>${peli.nombre}</h3>
+        `;
+
+        tarjeta.addEventListener("click", () => {
+          abrirModal(peli);
+        });
+
+        contenedor.appendChild(tarjeta);
+      });
+    }
+
+    function abrirModal(pelicula) {
+      const modal = document.getElementById("modal-resena");
+      document.getElementById("modal-titulo").textContent = pelicula.nombre;
+      document.getElementById("modal-texto").textContent = pelicula.resena;
+      modal.style.display = "block";
+    }
+
+    document.getElementById("cerrar-modal").addEventListener("click", () => {
+      document.getElementById("modal-resena").style.display = "none";
+    });
+
+    window.addEventListener("click", (event) => {
+      const modal = document.getElementById("modal-resena");
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+
+    document.getElementById("btn-load-more").addEventListener("click", () => {
+      cantidadMostrada += 4;
+      if (cantidadMostrada > peliculas.length) cantidadMostrada = peliculas.length;
+      renderPeliculas();
+    });
+
+    document.getElementById("btn-Dark-Mode").addEventListener("click", () => {
+      document.body.classList.toggle("Dark-Mode");
+      const btn = document.getElementById("btn-Dark-Mode");
+      btn.textContent = document.body.classList.contains("Dark-Mode") ? "Modo Claro" : "Modo Oscuro";
+    });
+
+    document.getElementById("btn-buscar").addEventListener("click", () => {
+      const termino = document.getElementById("input-buscar").value.toLowerCase();
+      const filtradas = peliculas.filter(p =>
+        p.nombre.toLowerCase().includes(termino)
+      );
+      const contenedor = document.getElementById("peliculas");
+      contenedor.innerHTML = "";
+
+      filtradas.forEach(peli => {
+        const tarjeta = document.createElement("div");
+        tarjeta.classList.add("tarjeta");
+        tarjeta.innerHTML = `
+          <img src="${peli.imagen}" alt="${peli.nombre}">
+          <h3>${peli.nombre}</h3>
+        `;
+
+        tarjeta.addEventListener("click", () => {
+          abrirModal(peli);
+        });
+
+        contenedor.appendChild(tarjeta);
+      });
+
+      if (filtradas.length === 0) {
+        contenedor.innerHTML = "<p>No se encontraron películas</p>";
+      }
+    });
+
+    renderPeliculas();
+  </script>
+
+</body>
+</html>
